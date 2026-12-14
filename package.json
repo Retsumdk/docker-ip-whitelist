@@ -1,6 +1,6 @@
 {
   "name": "docker-ip-whitelist",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Manage IP whitelists for Docker-published ports through the DOCKER-USER chain: CIDR math, idempotent iptables planning, dry-run, drift detection, rollback. Zero dependencies.",
   "type": "module",
   "license": "MIT",

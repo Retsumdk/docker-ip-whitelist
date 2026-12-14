@@ -65,6 +65,31 @@ sha256sum -c diw.mjs.sha256
 Swap `latest/download` for `download/v1.0.0` to pin a version instead of
 tracking the newest release.
 
+### Docker
+
+Every release also publishes a container image, for a host where you have
+Docker but would rather not install Node:
+
+```bash
+docker run --rm ghcr.io/retsumdk/diw --help
+docker run --rm ghcr.io/retsumdk/diw demo
+```
+
+`plan`, `check`, `list` and `demo` are unprivileged and need nothing else.
+`sync` and `rollback` rewrite the host's `DOCKER-USER` chain, so they need the
+host network namespace and the ability to change firewall state — and the rules
+file has to be reachable inside the container:
+
+```bash
+docker run --rm --network host --cap-add NET_ADMIN -v "$PWD:/work" -w /work \
+  ghcr.io/retsumdk/diw sync --dry-run
+```
+
+Drop `--dry-run` to apply. The image runs as root by default (that is what a
+firewall change needs); pass `--user diw` with `--cap-add NET_ADMIN` if your
+setup grants the capability instead of uid 0. `linux/amd64` and `linux/arm64`
+are both published.
+
 ## Quick start
 
 ```bash
