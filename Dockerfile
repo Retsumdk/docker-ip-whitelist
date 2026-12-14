@@ -7,7 +7,8 @@ FROM oven/bun:1-alpine AS build
 
 WORKDIR /src
 COPY package.json bun.lock tsconfig.json ./
-RUN bun install --frozen-lockfile
+# `prepare` runs tsc, which needs src; the bundle step below is the build we want.
+RUN bun install --frozen-lockfile --ignore-scripts
 COPY src ./src
 RUN bun run build:bundle
 
